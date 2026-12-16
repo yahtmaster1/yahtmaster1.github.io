@@ -449,7 +449,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:13.5px}
         <div>
           <h2>Talk to Kamal about your IT.</h2>
           <p>Fill out the form or email for the free consultation, or just to talk through whether managed IT makes sense for your business. Based in Tacoma and serving the Seattle area, Byte Size Solutions works with small businesses that want IT handled properly without hiring for it.</p>
-          <form action="https://formsubmit.co/kamal@bytesizemsp.com" method="POST" style="margin-top:22px;display:grid;gap:12px;max-width:520px">
+          <form id="contactForm" action="https://formsubmit.co/kamal@bytesizemsp.com" method="POST" style="margin-top:22px;display:grid;gap:12px;max-width:520px">
             <input type="hidden" name="_subject" value="New consultation request from bytesizemsp.com homepage">
             <input type="hidden" name="_next" value="https://bytesizemsp.com/?sent=1#contact">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -466,6 +466,10 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:13.5px}
             <button class="btn btn-primary" type="submit" style="justify-self:start">Request my free consultation</button>
             <p style="font-size:13px;color:#A3A49C">Sends straight to kamal@bytesizemsp.com.</p>
           </form>
+          <div id="formThankyou" style="display:none;margin-top:22px;max-width:520px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:22px">
+            <h3 style="color:#fff;font-size:20px;margin-bottom:8px">Request received</h3>
+            <p style="margin-top:0">Thanks, I will get back to you within one business day.</p>
+          </div>
           <div class="contact-actions">
             <a class="btn btn-ghost-light" href="mailto:kamal@bytesizemsp.com?subject=Free%20consultation%20%E2%80%94%20Byte%20Size%20Solutions&amp;body=Hi%20Kamal%2C%0A%0AI%27d%20like%20to%20book%20a%20free%20consultation.%0A%0ABusiness%3A%20%0ANumber%20of%20users%2Fcomputers%3A%20%0AGood%20time%20to%20talk%3A%20%0A" aria-label="Email Kamal at kamal@bytesizemsp.com">Email kamal@bytesizemsp.com</a>
             <button class="btn btn-ghost-light" type="button" id="copyEmailBtn">Copy email address</button>
@@ -498,6 +502,13 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:13.5px}
 
 <script>
 (function(){
+  var params = new URLSearchParams(window.location.search);
+  if(params.get('sent') === '1'){
+    var form = document.getElementById('contactForm');
+    var thanks = document.getElementById('formThankyou');
+    if(form){ form.style.display = 'none'; }
+    if(thanks){ thanks.style.display = 'block'; }
+  }
   var btn = document.getElementById('copyEmailBtn');
   var status = document.getElementById('copyEmailStatus');
   if(!btn || !status) return;
